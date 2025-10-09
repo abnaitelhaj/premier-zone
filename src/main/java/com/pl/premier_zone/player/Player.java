@@ -6,10 +6,12 @@ import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 
 @Entity
-@Table(name="player_stats")
+@Table(name = "player_stats")
 public class Player {
     @Id
-    @Column(name="player", unique=true)
+    @Column(name = "id", unique = true)
+    private int id;
+    @Column(name = "player")
     private String name;
     private String nation;
     private String pos;
@@ -34,6 +36,9 @@ public class Player {
         this.name = name;
     }
 
+    public int getId() {
+        return id;
+    }
 
     public String getName() {
         return name;
